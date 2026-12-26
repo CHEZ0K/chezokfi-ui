@@ -1609,8 +1609,8 @@ private fun SearchTrackRow(
             Box(
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(4.dp))
-                    .encoreCardSurface(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(10.dp))
+                    .encoreCardSurface(RoundedCornerShape(10.dp))
                     .graphicsLayer { alpha = if (isBanned) 0.4f else 1f },
                 contentAlignment = Alignment.Center
             ) {
@@ -1722,7 +1722,8 @@ private fun ArtistRow(
             modifier = Modifier
                 .size(52.dp)
                 .clip(CircleShape)
-                .background(artist.color),
+                .background(artist.color)
+                .border(1.dp, Color(0x44FFB454), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             if (artist.imageUrl.isNotBlank()) {
@@ -2061,15 +2062,6 @@ private fun GenericHitRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            if (hit.subtitle.isNotBlank()) {
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = hit.subtitle,
-                    style = EncoreTheme.typography.bodySmall.copy(color = EncoreColors.TextSecondary),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
         }
     }
 }

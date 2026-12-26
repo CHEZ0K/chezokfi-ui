@@ -41,6 +41,7 @@ data class EncoreTypography(
         fontWeight = FontWeight.ExtraBold,
         fontSize = 48.sp,
         lineHeight = 54.sp,
+        letterSpacing = (-0.5).sp,
         color = EncoreColors.TextPrimary
     ),
     val headlineMedium: TextStyle = TextStyle(
@@ -48,6 +49,7 @@ data class EncoreTypography(
         fontWeight = FontWeight.Bold,
         fontSize = 40.sp,
         lineHeight = 46.sp,
+        letterSpacing = (-0.5).sp,
         color = EncoreColors.TextPrimary
     ),
     val titleLarge: TextStyle = TextStyle(
@@ -55,6 +57,7 @@ data class EncoreTypography(
         fontWeight = FontWeight.Bold,
         fontSize = 32.sp,
         lineHeight = 38.sp,
+        letterSpacing = (-0.4).sp,
         color = EncoreColors.TextPrimary
     ),
     val titleMedium: TextStyle = TextStyle(
@@ -62,6 +65,7 @@ data class EncoreTypography(
         fontWeight = FontWeight.Bold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
+        letterSpacing = (-0.4).sp,
         color = EncoreColors.TextPrimary
     ),
     val titleSmall: TextStyle = TextStyle(
@@ -69,6 +73,7 @@ data class EncoreTypography(
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 26.sp,
+        letterSpacing = (-0.3).sp,
         color = EncoreColors.TextPrimary
     ),
     val bodyMedium: TextStyle = TextStyle(

@@ -57,12 +57,13 @@ internal fun rememberDeepFeelPalette(artworkColor: Color): DeepFeelPalette = rem
     hsv[1] = (hsv[1] * 1.4f).coerceIn(0.12f, 1f)
     hsv[2] = hsv[2].coerceIn(0.52f, 0.68f)
     val accent = Color(android.graphics.Color.HSVToColor(hsv))
+    val warmGlow = lerp(lerp(accent, Color(0xFFFFB454), 0.35f), Color(0xFFFF5E5B), 0.18f)
     DeepFeelPalette(
-        base = artworkColor,
+        base = lerp(artworkColor, Color(0xFF07070A), 0.25f),
         accent = accent,
-        glow = lerp(accent, Color.White, 0.35f),
-        deepTop = lerp(artworkColor, Color(0xFF0A0A10), 0.84f),
-        deepBottom = lerp(artworkColor, Color(0xFF050507), 0.94f)
+        glow = lerp(warmGlow, Color.White, 0.30f),
+        deepTop = lerp(artworkColor, Color(0xFF07070A), 0.88f),
+        deepBottom = lerp(artworkColor, Color(0xFF050507), 0.96f)
     )
 }
 

@@ -155,6 +155,7 @@ import com.quackify.compose.theme.encoreCardSurface
 import androidx.compose.ui.res.stringResource
 import org.json.JSONObject
 import com.quackify.backend.core.util.runSuspendCatching
+import androidx.compose.ui.text.font.FontFamily
 
 data class AppUpdate(
     val version: String,
@@ -2775,10 +2776,13 @@ private fun ProfileSummary(account: EncoreAuth.Account?) {
 @Composable
 private fun SettingsSectionHeader(title: String) {
     Text(
-        text = title,
-        style = EncoreTheme.typography.titleMedium.copy(
+        text = title.uppercase(java.util.Locale.US),
+        style = EncoreTheme.typography.marginal.copy(
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            fontSize = 11.sp,
+            letterSpacing = 1.6.sp,
+            color = EncoreColors.Green
         ),
         modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
     )

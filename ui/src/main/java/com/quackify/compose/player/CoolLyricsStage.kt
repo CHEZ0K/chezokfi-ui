@@ -100,9 +100,9 @@ internal fun CoolLyricsStage(
         val textMeasurer = rememberTextMeasurer()
         val wordGapPx = with(density) { 13.dp.toPx() }
         val wordStyle = EncoreTheme.typography.titleLarge.copy(
-            fontSize = 34.sp,
-            lineHeight = 40.sp,
+            fontSize = 36.sp,
             fontWeight = FontWeight.Bold,
+            lineHeight = 40.sp,
         )
         // The stage keeps its shoulders: the line just sung above and the
         // line waiting below the lit one, both quiet, so the reader always
@@ -229,7 +229,7 @@ internal fun CoolLyricsStage(
                 index = activeIndex + 1,
                 lyrics = lyrics,
                 ink = ink,
-                inkAlpha = 0.22f,
+                inkAlpha = 0.26f,
             )
         }
     }

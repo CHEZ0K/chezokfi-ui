@@ -172,8 +172,11 @@ internal fun ShellBottomBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(NAV_BAR_FADE)
                 .animatedNavigationBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(Color(0xE60E0E13))
+                .encoreCardSurface(RoundedCornerShape(28.dp))
                 .height(56.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -222,9 +225,18 @@ private fun EncoreBottomNavItem(
                 if (isSelected) item.activeIconRes else item.iconRes
             ),
             contentDescription = item.title,
-            tint = if (isSelected) EncoreColors.TextPrimary else EncoreColors.TextSecondary,
+            tint = if (isSelected) EncoreColors.Green else EncoreColors.TextSecondary,
             modifier = Modifier.size(24.dp)
         )
+        if (isSelected) {
+            Spacer(modifier = Modifier.height(2.dp))
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier
+                    .size(4.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(EncoreColors.Green)
+            )
+        }
         Text(
             text = item.title,
             style = EncoreTheme.typography.tagLabel.copy(fontSize = 10.sp),

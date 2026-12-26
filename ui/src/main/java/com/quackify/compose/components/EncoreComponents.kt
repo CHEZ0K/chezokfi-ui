@@ -440,11 +440,15 @@ fun EncoreChip(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(999.dp))
             .background(bgAnim)
             .then(
                 if (isSelected) Modifier
-                else Modifier.pureBlackEdge(RoundedCornerShape(16.dp))
+                else Modifier.pureBlackEdge(RoundedCornerShape(999.dp))
+            )
+            .then(
+                if (isSelected) Modifier
+                else Modifier.background(Color(0x00000000), RoundedCornerShape(999.dp))
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp)

@@ -76,7 +76,7 @@ import androidx.compose.ui.res.stringResource
 import com.quackify.compose.sheets.DeviceIconOptions
 import com.quackify.compose.sheets.DeviceIcons
 
-private val MINI_PLAYER_BASE = Color(0xFF282828)
+private val MINI_PLAYER_BASE = Color(0xFF14141B)
 private const val MINI_PLAYER_TINT_STRENGTH = 0.22f
 private const val MINI_PLAYER_MAX_LUMINANCE = 0.30f
 private const val MINI_PLAYER_TINT_DURATION = 650
@@ -227,13 +227,21 @@ fun EncoreMiniPlayer(
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    com.quackify.compose.components.EncoreArtworkImage(
-                        imageUrl = coverUrl,
-                        contentDescription = title,
-                        shape = RoundedCornerShape(EncoreCornerRadii.Base),
-                        fallbackColor = coverColor,
-                        modifier = Modifier.size(EncoreControlSizes.FloatingPlayerCoverSize)
-                    )
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier
+                            .size(EncoreControlSizes.FloatingPlayerCoverSize)
+                            .clip(RoundedCornerShape(EncoreCornerRadii.Larger))
+                            .background(Color(0x2EFFFFFF))
+                            .padding(0.8.dp)
+                    ) {
+                        com.quackify.compose.components.EncoreArtworkImage(
+                            imageUrl = coverUrl,
+                            contentDescription = title,
+                            shape = RoundedCornerShape(EncoreCornerRadii.Larger),
+                            fallbackColor = coverColor,
+                            modifier = Modifier.fillMaxWidth().fillMaxHeight()
+                        )
+                    }
 
                     Spacer(modifier = Modifier.width(12.dp))
 
@@ -459,7 +467,7 @@ private fun MiniSeekLine(
     val liveProgress by rememberUpdatedState(progress)
     val liveSeek by rememberUpdatedState(onSeekFraction)
     val thickness by animateDpAsState(
-        targetValue = if (seeking) 5.dp else 2.dp,
+        targetValue = if (seeking) 6.dp else 3.dp,
         animationSpec = tween(120),
         label = "miniSeekThickness"
     )

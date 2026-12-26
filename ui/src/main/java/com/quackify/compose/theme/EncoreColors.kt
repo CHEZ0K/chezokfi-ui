@@ -8,16 +8,16 @@ import androidx.compose.ui.graphics.Color
 /**
  */
 object EncoreColors {
-    val Green = Color(0xFF1DB954)
-    val GreenLight = Color(0xFF1ED760)
-    val GreenDark = Color(0xFF169C46)
+    val Green = Color(0xFFFFB454)
+    val GreenLight = Color(0xFFFFD08A)
+    val GreenDark = Color(0xFFE6932E)
 
     val PureBlack = Color(0xFF000000)
 
-    // The static dark-gray defaults: what the dynamic properties below fall
+    // The static obsidian defaults: what the dynamic properties below fall
     // back to while Pure Black Mode is off.
-    private val DarkBackground = Color(0xFF121212)
-    private val DarkSurface = Color(0xFF181818)
+    private val DarkBackground = Color(0xFF07070A)
+    private val DarkSurface = Color(0xFF0E0E13)
 
     /**
      * The app background. Reads Pure Black Mode as live state, so flipping
@@ -37,8 +37,8 @@ object EncoreColors {
 
     // The static card tones: what non-composable readers (state defaults,
     // color math) keep using when the dynamic properties cannot be read.
-    val CardGray = Color(0xFF282828)            // gray_15: Floating mini-player, elevated cards
-    val CardElevatedGray = Color(0xFF333333)    // gray_20: Dialogs, sheets, bottom navigation
+    val CardGray = Color(0xFF14141B)            // obsidian card: Floating mini-player, elevated cards
+    val CardElevatedGray = Color(0xFF1C1C25)    // obsidian elevated: Dialogs, sheets, bottom navigation
 
     /** Card surface; black under Pure Black Mode so cards, sheets and menus follow the background. */
     val Card: Color
@@ -52,16 +52,16 @@ object EncoreColors {
         @ReadOnlyComposable
         get() = if (ThemeOptions.pureBlack) PureBlack else CardElevatedGray
 
-    val Divider = Color(0xFF535353)         // gray_30: Subtle separators, outlines
-    val Outline = Color(0x33FFFFFF)         // 20% white outline
+    val Divider = Color(0xFF2B2B36)         // obsidian hairline: Subtle separators, outlines
+    val Outline = Color(0x24FFFFFF)         // warm 14% white outline
 
-    val TextPrimary = Color(0xFFFFFFFF)     // High-emphasis white
-    val TextSecondary = Color(0xFFB3B3B3)   // gray_70: Subdued artist/metadata text
-    val TextDisabled = Color(0xFF7F7F7F)    // gray_50: Disabled/placeholder text
+    val TextPrimary = Color(0xFFF5F2EB)     // warm off-white high-emphasis
+    val TextSecondary = Color(0xFFA7A299)   // warm gray: Subdued artist/metadata text
+    val TextDisabled = Color(0xFF6B6761)    // warm muted: Disabled/placeholder text
 
-    val Error = Color(0xFFE91429)
-    val Beta = Color(0xFFFFD54F)
-    val HeartActive = Color(0xFF1DB954)
+    val Error = Color(0xFFFF4D5A)
+    val Beta = Color(0xFFFFB454)
+    val HeartActive = Color(0xFFFF5E5B)
     val ProgressBarBackground = Color(0x33FFFFFF)
     val ScrubberThumb = Color(0xFFFFFFFF)
 }

@@ -1722,7 +1722,11 @@ private fun PlaylistChipsRow(
         PlaylistChip(
             iconRes = R.drawable.encore_icon_plus_24,
             label = stringResource(R.string.add),
-            onClick = onAddClick
+            onClick = onAddClick,
+            modifier = Modifier
+                .clip(RoundedCornerShape(999.dp))
+                .background(Color(0xFF14141B))
+                .border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(999.dp))
         )
 
         if (onEditClick != null) {
@@ -1758,20 +1762,23 @@ private fun SuggestedPlaylistCard(
     Column(
         modifier = Modifier
             .width(148.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(22.dp))
+            .background(Color(0xFF121219))
+            .border(1.dp, Color(0x24FFFFFF), RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
+            .padding(6.dp)
     ) {
         Box(
             modifier = Modifier
-                .size(148.dp)
-                .clip(RoundedCornerShape(4.dp))
+                .size(136.dp)
+                .clip(RoundedCornerShape(18.dp))
                 .background(Color(0xFF242424))
         ) {
             EncoreArtworkImage(
                 imageUrl = suggested.imageUrl,
                 contentDescription = suggested.name,
                 modifier = Modifier.fillMaxSize(),
-                cornerRadius = 4.dp
+                cornerRadius = 18.dp
             )
         }
         Spacer(modifier = Modifier.height(8.dp))

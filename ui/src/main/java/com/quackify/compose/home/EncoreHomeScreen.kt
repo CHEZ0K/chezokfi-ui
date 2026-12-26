@@ -73,6 +73,8 @@ import com.quackify.compose.theme.rememberBottomPadding
 import com.quackify.compose.theme.encoreCardSurface
 import java.util.Calendar
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.foundation.border
 
 data class QuickAccessItem(
     val title: String,
@@ -372,17 +374,32 @@ fun EncoreHomeScreen(
                 // every other section, so the gap under the greeting is the
                 // gap between sections.
                 if (greetingVisible) {
-                    Text(
-                        text = getGreeting(userDisplayName, greeting),
-                        style = EncoreTheme.typography.headlineMedium.copy(
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = EncoreColors.TextPrimary
-                        ),
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(start = 16.dp, end = 16.dp, top = 10.dp)
-                    )
+                    ) {
+                        Text(
+                            text = "SOLARIS · LISTENING",
+                            style = EncoreTheme.typography.marginal.copy(
+                                fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 10.sp,
+                                letterSpacing = 1.8.sp,
+                                color = EncoreColors.Green
+                            )
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = getGreeting(userDisplayName, greeting),
+                            style = EncoreTheme.typography.headlineMedium.copy(
+                                fontSize = 28.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = (-0.8).sp,
+                                color = EncoreColors.TextPrimary
+                            )
+                        )
+                    }
                 }
             }
         }
@@ -575,7 +592,7 @@ private fun ShortcutsGrid(
     onPlaylistClick: (String, String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (i in quickItems.indices step 2) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -614,8 +631,9 @@ private fun QuickAccessCard(
     Box(
         modifier = modifier
             .height(56.dp)
-            .clip(RoundedCornerShape(4.dp))
-            .background(Color.White.copy(alpha = 0.10f))
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color(0xFF14141B))
+            .border(1.dp, Color(0x1FFFFFFF), RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
     ) {
         Row(
@@ -625,7 +643,8 @@ private fun QuickAccessCard(
             Box(
                 modifier = Modifier
                     .size(56.dp)
-                    .clip(RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp))
+                    .padding(4.dp)
+                    .clip(RoundedCornerShape(12.dp))
                     .background(item.coverColor),
                 contentAlignment = Alignment.Center
             ) {
@@ -634,7 +653,7 @@ private fun QuickAccessCard(
                         imageUrl = item.imageUrl,
                         contentDescription = item.title,
                         modifier = Modifier.fillMaxSize(),
-                        cornerRadius = 0.dp
+                        cornerRadius = 12.dp
                     )
                 } else if (item.uri == PlaylistChoice.LIKED_SONGS_URI) {
                     Icon(
@@ -724,16 +743,26 @@ private fun SectionHeading(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = EncoreTheme.typography.titleLarge.copy(
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = EncoreColors.TextPrimary
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .width(3.dp)
+                        .height(16.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(EncoreColors.Green)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = title,
+                    style = EncoreTheme.typography.titleLarge.copy(
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = EncoreColors.TextPrimary
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             if (!subtitle.isNullOrEmpty()) {
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
@@ -792,8 +821,9 @@ private fun ShelfSection(
                     Box(
                         modifier = Modifier
                             .size(148.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(card.coverColor),
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(card.coverColor)
+                            .border(0.8.dp, Color(0x1EFFFFFF), RoundedCornerShape(20.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         if (card.imageUrl != null) {
@@ -913,7 +943,8 @@ private fun ArtistShelfSection(
                         modifier = Modifier
                             .size(130.dp)
                             .clip(CircleShape)
-                            .background(artist.color),
+                            .background(artist.color)
+                            .border(1.5.dp, Color(0x4DFFB454), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         if (artist.imageUrl != null) {
@@ -970,13 +1001,13 @@ private fun BaselineGridSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onCardClick(card.title, card.uri.ifEmpty { "spotify:search:${card.title}" }) }
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
                         .size(64.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(card.coverColor),
                     contentAlignment = Alignment.Center
                 ) {
@@ -985,7 +1016,7 @@ private fun BaselineGridSection(
                             imageUrl = card.imageUrl,
                             contentDescription = card.title,
                             modifier = Modifier.fillMaxSize(),
-                            cornerRadius = 4.dp
+                            cornerRadius = 12.dp
                         )
                     } else {
                         Text(text = "♫", color = Color.White.copy(alpha = 0.5f), fontSize = 24.sp)

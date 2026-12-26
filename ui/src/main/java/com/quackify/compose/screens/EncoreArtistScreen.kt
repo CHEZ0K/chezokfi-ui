@@ -1099,8 +1099,9 @@ private fun ArtistReleaseCard(
         Box(
             modifier = Modifier
                 .size(140.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .background(release.color),
+                .clip(RoundedCornerShape(20.dp))
+                .background(release.color)
+                .border(0.8.dp, Color(0x20FFFFFF), RoundedCornerShape(20.dp)),
             contentAlignment = Alignment.Center
         ) {
             if (release.imageUrl != null) {
@@ -1108,7 +1109,7 @@ private fun ArtistReleaseCard(
                     imageUrl = release.imageUrl,
                     contentDescription = release.title,
                     modifier = Modifier.fillMaxSize(),
-                    cornerRadius = 4.dp
+                    cornerRadius = 20.dp
                 )
             } else {
                 Text("♫", color = Color.White, fontSize = 36.sp)
@@ -1150,11 +1151,23 @@ private fun ArtistReleaseCarousel(
 @Composable
 private fun ArtistShelfTitle(text: String) {
     Spacer(modifier = Modifier.height(24.dp))
-    Text(
-        text = text,
-        style = EncoreTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, color = Color.White),
-        modifier = Modifier.padding(horizontal = EncoreSpacers.Base, vertical = EncoreSpacers.Tighter)
-    )
+    Row(
+        modifier = Modifier.padding(horizontal = EncoreSpacers.Base, vertical = EncoreSpacers.Tighter),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .width(3.dp)
+                .height(14.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(EncoreColors.Green)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = text,
+            style = EncoreTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, color = Color.White)
+        )
+    }
 }
 
 /**
@@ -1172,20 +1185,24 @@ private fun ArtistPickCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = EncoreSpacers.Base)
+            .clip(RoundedCornerShape(24.dp))
+            .background(Color(0xFF121219))
+            .border(1.dp, Color(0x38FFB454), RoundedCornerShape(24.dp))
             .clickable { onClick(pick.title, pick.uri) }
+            .padding(6.dp)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(160.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(18.dp))
                 .background(Color(0xFF242424))
         ) {
             EncoreArtworkImage(
                 imageUrl = pick.imageUrl,
                 contentDescription = pick.title,
                 modifier = Modifier.fillMaxSize(),
-                cornerRadius = 8.dp
+                cornerRadius = 18.dp
             )
             if (comment.isNotBlank()) {
                 Box(

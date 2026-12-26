@@ -195,6 +195,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 import kotlin.time.Duration.Companion.milliseconds
+import androidx.compose.ui.text.font.FontFamily
 
 private const val LANDSCAPE_ARTWORK_PANE_WEIGHT = 0.40f
 private const val LANDSCAPE_CONTROLS_PANE_WEIGHT = 0.60f
@@ -2186,7 +2187,10 @@ private fun NowPlayingHeaderRow(
                     onClick = onCollapseClick,
                     tint = ink,
                     size = 48.dp,
-                    iconSize = 24.dp
+                    iconSize = 24.dp,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(Color(0x26FFFFFF))
                 )
             }
 
@@ -2337,13 +2341,15 @@ private fun NowPlayingArtworkCard(
 ) {
     val corner = when {
         videoActive || videoFullBleed -> 0.dp
-        else -> EncoreCornerRadii.Larger2
+        else -> 28.dp
     }
     val canvasActive = isCanvasEnabled && canvasFilePath != null
     val surfaceModifier = if (canvasActive || videoActive) {
         Modifier
     } else {
-        Modifier.background(backgroundColor)
+        Modifier
+            .shadow(elevation = 24.dp, shape = RoundedCornerShape(corner), clip = false)
+            .background(backgroundColor)
     }
     Box(
         modifier = modifier
@@ -3092,8 +3098,10 @@ private fun MusicVideoSwitchPill(
 ) {
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(Color.White.copy(alpha = 0.2f))
+            .clip(RoundedCornerShape(999.dp))
+            .background(Color(0x1FFFFFFF))
+            .border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(999.dp))
+            .shadow(elevation = 6.dp, shape = RoundedCornerShape(999.dp), clip = false)
             .clickable(onClick = onClick)
             .padding(start = 10.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -3101,13 +3109,14 @@ private fun MusicVideoSwitchPill(
         if (switching) {
             CircularProgressIndicator(
                 strokeWidth = 2.dp,
+                color = EncoreColors.Green,
                 modifier = Modifier.size(14.dp)
             )
         } else {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = Color.White,
+                tint = EncoreColors.Green,
                 modifier = Modifier.size(14.dp)
             )
         }
@@ -3254,9 +3263,11 @@ private fun NowPlayingTrackInfoRow(
             EncoreArtworkImage(
                 imageUrl = coverUrl,
                 contentDescription = null,
-                cornerRadius = 8.dp,
+                cornerRadius = 10.dp,
                 requestSize = 128,
-                modifier = Modifier.size(48.dp)
+                modifier = Modifier
+                    .size(48.dp)
+                    .border(1.dp, Color(0x2BFFFFFF), RoundedCornerShape(10.dp))
             )
             Spacer(modifier = Modifier.width(12.dp))
         }
@@ -3509,22 +3520,27 @@ private fun SpeedPill(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.14f))
+                .background(Color(0x1AFFB454))
+                .border(1.dp, Color(0x40FFB454), CircleShape)
                 .clickable { expanded = true }
                 .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
             Text(
                 text = if (speed == 1f) "1" else String.format(java.util.Locale.US, "%.1f", speed),
-                style = EncoreTheme.typography.bodyMedium.copy(fontSize = 13.sp),
-                color = Color.White
+                style = EncoreTheme.typography.bodyMedium.copy(
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    fontSize = 13.sp
+                ),
+                color = EncoreColors.Green
             )
             Text(
                 text = "×",
                 style = EncoreTheme.typography.marginal.copy(
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold
                 ),
-                color = Color.White,
+                color = EncoreColors.Green,
                 modifier = Modifier.padding(start = 1.dp)
             )
         }
@@ -3583,6 +3599,7 @@ private fun SongHighlightPill(
         currentPositionMs < highlight.startMs + 30_000L
     if (withinHighlight) return
 
+    return
     val ink = if (asTile) Color.White.copy(alpha = 0.85f) else EncoreColors.TextPrimary
     Row(
         modifier = modifier
@@ -3652,7 +3669,10 @@ private fun NowPlayingControlsRow(
             onClick = onShuffleClick,
             onLongClick = onShuffleLongClick,
             size = 48.dp,
-            enabled = canShuffle
+            enabled = canShuffle,
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(Color(0x1FFFFFFF))
         )
 
         EncoreIconButton(
@@ -3709,7 +3729,11 @@ private fun NowPlayingFooterRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 8.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(Color(0x24000000))
+            .border(1.dp, Color(0x1FFFFFFF), RoundedCornerShape(24.dp))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -4936,6 +4960,9 @@ private fun NowPlayingLyricsCard(
         animationSpec = tween(durationMillis = 300, easing = EncoreAnimation.DecelerateInterpolator),
         label = "lyricsPeekHeight"
     )
+    val glassBrush = Brush.verticalGradient(
+        colors = listOf(Color(0xCC1C1C25), Color(0xCC0E0E13))
+    )
     val textAlign = when (alignment) {
         LyricsAlignment.LEFT -> TextAlign.Left
         LyricsAlignment.CENTER -> TextAlign.Center
@@ -5122,8 +5149,9 @@ private fun NowPlayingAboutArtistCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(EncoreCornerRadii.Larger3))
-            .encoreCardSurface(RoundedCornerShape(EncoreCornerRadii.Larger3))
+            .clip(RoundedCornerShape(26.dp))
+            .encoreCardSurface(RoundedCornerShape(26.dp))
+            .border(1.dp, Color(0x24FFFFFF), RoundedCornerShape(26.dp))
     ) {
         Column {
             Box(
@@ -6164,7 +6192,12 @@ private fun NextTrackPeek(
                 }
             }
             .padding(horizontal = EncoreSpacers.Looser2)
-            .padding(top = 44.dp),
+            .padding(top = 44.dp)
+            .padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .encoreCardSurface(RoundedCornerShape(20.dp))
+            .border(1.dp, Color(0x24FFFFFF), RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalAlignment = peekAlign
     ) {
         Row(
@@ -7110,8 +7143,12 @@ private fun TranscriptLayoutPick(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (active) EncoreColors.Green else EncoreColors.Background)
+            .clip(RoundedCornerShape(999.dp))
+            .background(if (active) EncoreColors.Green else Color(0xFF14141B))
+            .then(
+                if (active) Modifier
+                else Modifier.border(1.dp, Color(0x24FFFFFF), RoundedCornerShape(999.dp))
+            )
             .clickable(onClick = onClick)
             .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center
@@ -7148,7 +7185,7 @@ private data class ReactionViewState(
     val entries: List<com.quackify.backend.model.CommentReactionEntry> = emptyList(),
 )
 
-private val QUICK_REACTIONS = listOf("❤️", "👍", "😂", "😮", "😢", "🔥")
+private val QUICK_REACTIONS = emptyList<String>()
 
 /**
  * Episode comments under the About card: the same 16dp rounded card as the

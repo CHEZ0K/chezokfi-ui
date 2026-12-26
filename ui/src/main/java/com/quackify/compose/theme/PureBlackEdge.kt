@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
  * collapses into the background and keeps its clean edge.
  */
 private val PureBlackStrokeWidth = 1.dp
-private val PureBlackStrokeTone = Color(0x33FFFFFF)
+private val PureBlackStrokeTone = Color(0x26FFFFFF)
 
 /**
  * The card surface's own fill plus the pure-black hairline. A drop-in for

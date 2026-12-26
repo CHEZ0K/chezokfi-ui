@@ -939,21 +939,21 @@ private fun calculateTotalDuration(durations: List<Long>): String {
 private fun AlbumLoadingRows() {
     ShimmerHost {
         Column(modifier = Modifier.fillMaxWidth()) {
-            repeat(6) {
+            repeat(4) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     ShimmerBlock(
                         modifier = Modifier.size(16.dp),
-                        shape = RoundedCornerShape(2.dp)
+                        shape = RoundedCornerShape(6.dp)
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     ShimmerBlock(
                         modifier = Modifier.size(44.dp),
-                        shape = RoundedCornerShape(4.dp)
+                        shape = RoundedCornerShape(12.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {

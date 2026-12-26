@@ -27,33 +27,33 @@ object EncoreSpacers {
 }
 
 object EncoreCornerRadii {
-    val Base: Dp = 4.dp             // encore_corner_radius_base (small album art, badges)
-    val Larger: Dp = 6.dp           // encore_corner_radius_larger
-    val Larger2: Dp = 8.dp          // encore_corner_radius_larger_2 (floating player bar, cards)
-    val Larger3: Dp = 16.dp         // encore_corner_radius_larger_3 (lyrics cards, dialogs)
-    val ActionPill: Dp = 48.dp      // encore_action_button_corner_radius
+    val Base: Dp = 10.dp            // sculptural: small album art, badges
+    val Larger: Dp = 12.dp          // sculptural
+    val Larger2: Dp = 16.dp         // sculptural: floating player bar, cards
+    val Larger3: Dp = 26.dp         // sculptural: lyrics cards, dialogs
+    val ActionPill: Dp = 999.dp     // sculptural action button pill
     val FollowPill: Dp = 999.dp     // encore_follow_button_rounded_corner_radius
 }
 
 object EncoreControlSizes {
-    val FloatingPlayerHeight: Dp = 56.dp           // floating_now_playing_bar_height
-    val FloatingPlayerCoverSize: Dp = 40.dp        // floating_now_playing_bar_content_size
-    val FloatingPlayerCoverRadius: Dp = 4.dp       // floating_now_playing_bar_cover_art_radius
-    val FloatingPlayerMargin: Dp = 8.dp            // floating_now_playing_bar_margin
-    val FloatingPlayerProgressBarHeight: Dp = 2.dp // progress_bar height in now_playing_bar.xml
+    val FloatingPlayerHeight: Dp = 64.dp           // sculptural mini-player height
+    val FloatingPlayerCoverSize: Dp = 46.dp        // sculptural cover size
+    val FloatingPlayerCoverRadius: Dp = 12.dp      // sculptural cover radius
+    val FloatingPlayerMargin: Dp = 12.dp           // sculptural margin
+    val FloatingPlayerProgressBarHeight: Dp = 3.dp // sculptural progress bar
     val FloatingPlayerButtonSize: Dp = 40.dp       // now_playing_bar_actions_button_size
 
-    val LargePlayButtonSize: Dp = 52.dp            // encore_play_button_large_view_size (playlist header)
+    val LargePlayButtonSize: Dp = 58.dp            // sculptural playlist header play button
     val PlayPauseButtonLarge: Dp = 48.dp           // encore_play_and_pause_button_size_large
-    val PlayPauseButtonExtraLarge: Dp = 54.dp      // encore_play_and_pause_button_size_extra_large (64dp with tap target)
-    val PlayPauseIconExtraLarge: Dp = 32.dp        // encore_play_and_pause_icon_extra_large
+    val PlayPauseButtonExtraLarge: Dp = 68.dp      // sculptural extra large play button
+    val PlayPauseIconExtraLarge: Dp = 34.dp        // sculptural extra large icon
 
     val IconButtonBase: Dp = 40.dp                 // encore_control_size_smaller + tap area
     val BackButtonSize: Dp = 48.dp                 // encore_back_button_size
     val BackButtonBackground: Dp = 32.dp           // encore_back_button_background_size
     val LoadingIndicatorSize: Dp = 24.dp           // encore_loading_indicator_size
 
-    const val ButtonPressScale: Float = 0.90f      // encore_button_animation_pressed_scale
+    const val ButtonPressScale: Float = 0.93f      // sculptural press scale
 }
 
 /**
@@ -62,7 +62,7 @@ object EncoreAnimation {
     const val ButtonDuration: Int = 200            // encore_button_animation_time
     const val BoxDuration: Int = 200               // encore_box_animation_time
     const val DefaultScale: Float = 1.0f           // encore_button_animation_default_scale
-    const val PressedScale: Float = 0.90f          // encore_button_animation_pressed_scale
+    const val PressedScale: Float = 0.93f          // sculptural press scale
     const val ShimmerDuration: Int = 1200          // shimmer_animation_duration
 
     const val NowPlayingEnterDuration: Int = 150

@@ -55,6 +55,8 @@ import com.quackify.compose.theme.EncoreTheme
 import com.quackify.compose.theme.encoreCardSurface
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.border
+import androidx.compose.ui.text.font.FontFamily
 
 private const val SEEK_HOLD_MS = 2000L
 
@@ -69,8 +71,8 @@ fun EncoreSeekBar(
     durationMs: Long,
     onSeek: (Float) -> Unit,
     modifier: Modifier = Modifier,
-    activeColor: Color = Color.White,
-    inactiveColor: Color = Color.White.copy(alpha = 0.30f),
+    activeColor: Color = Color(0xFFFF5E5B),
+    inactiveColor: Color = Color(0x33FFFFFF),
     bufferProgress: Float = 0f,
     isLoading: Boolean = false,
     enabled: Boolean = true,
@@ -292,15 +294,17 @@ fun EncoreSeekBar(
 
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
-                    .encoreCardSurface(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .encoreCardSurface(RoundedCornerShape(12.dp))
+                    .border(1.dp, Color(0x55FFB454), RoundedCornerShape(12.dp))
                     .padding(horizontal = 8.dp, vertical = 2.dp)
             ) {
                 Text(
                     text = formatted,
                     style = EncoreTheme.typography.marginal.copy(
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
+                        color = Color(0xFFFFD08A),
                         fontSize = 11.sp
                     )
                 )
